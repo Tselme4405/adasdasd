@@ -20,10 +20,9 @@ export async function POST(req: Request) {
     }
 
     // 1. Хэрэглэгчийг шалгах/үүсгэх (Upsert)
-    const dbUser = await prisma.user.findUnique({
+    const dbUser = (await prisma.user.findUnique({
       where: { clerkId: userId },
-    });
-    console.log(dbUser);
+    }))!;
 
     // 2. Gemini Model (Нэрийг зөв тогтмол хувилбараар ашиглах)
     const model = genAI.getGenerativeModel({
@@ -47,7 +46,7 @@ export async function POST(req: Request) {
         title,
         content,
         summary,
-        userId: dbUser?.id,
+        userId: dbUser.id,
       },
     });
 
